@@ -1,0 +1,36 @@
+server:
+  port: ${PORT:4003}
+  shutdown: graceful
+
+spring:
+  application:
+    name: notifications-service
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:false}
+          starttls:
+            enable: ${SMTP_TLS:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+app:
+  internal-api-key: ${INTERNAL_API_KEY:dev-internal-key-change-me}
+  mail:
+    from: ${SMTP_FROM:Platform <noreply@example.test>}
+
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}
