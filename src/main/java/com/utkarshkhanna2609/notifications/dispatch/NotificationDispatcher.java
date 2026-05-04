@@ -44,10 +44,6 @@ public class NotificationDispatcher {
     private void sendSubscriptionCreated(Map<String, Object> p) {
         String email = (String) p.get("email");
         String plan = (String) p.get("plan");
-        if (email == null || plan == null) {
-            log.warn("subscription_created_missing_fields payload={}", p);
-            return;
-        }
         SimpleMailMessage msg = new SimpleMailMessage();
         msg.setFrom(props.mail().from());
         msg.setTo(email);

@@ -29,8 +29,8 @@ public class InternalApiKeyFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain chain) throws ServletException, IOException {
         if (request.getRequestURI().startsWith("/internal/")) {
-            String provided = request.getHeader("x-internal-api-key");
-            if (provided == null || !constantTimeEquals(provided, props.internalApiKey())) {
+            String provided = request.getHeader("authorization");
+            if (provided == null || !provided.equals(props.internalApiKey())) {
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 response.setContentType(MediaType.APPLICATION_JSON_VALUE);
                 response.getWriter().write("{\"error\":\"internal_api_key_required\"}");

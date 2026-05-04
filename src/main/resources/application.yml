@@ -21,10 +21,10 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        include: "*"
   endpoint:
     health:
-      show-details: when-authorized
+      show-details: always
 
 app:
   internal-api-key: ${INTERNAL_API_KEY:dev-internal-key-change-me}
